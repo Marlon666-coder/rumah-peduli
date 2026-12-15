@@ -36,9 +36,9 @@ export default function ProgramDetail() {
 
       <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_22rem]">
         <div>
-          <h1 className="text-3xl md:text-4xl">{p.title}</h1>
+          <h1 className="text-4xl leading-[1.05] md:text-6xl">{p.title}</h1>
           {p.summary && <p className="mt-3 text-lg text-slate-600">{p.summary}</p>}
-          <div className="mt-6 aspect-[16/9] overflow-hidden rounded-2xl bg-nila-100">
+          <div className="mt-6 aspect-[16/9] overflow-hidden rounded-[2rem] bg-nila-100">
             <ProgramCover program={p} />
           </div>
           <div className="prose-rp mt-8">
@@ -53,7 +53,7 @@ export default function ProgramDetail() {
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="panel p-6">
+          <div className="rounded-[2rem] bg-white p-6 ring-1 ring-nila-100">
             <p className="tabular text-2xl font-extrabold text-nila-900">{formatRupiah(p.collected)}</p>
             <p className="text-sm text-slate-500">{p.target > 0 ? `terkumpul dari target ${formatRupiah(p.target)}` : 'terkumpul'}</p>
             <div className="mt-4">
@@ -70,7 +70,7 @@ export default function ProgramDetail() {
             </div>
             {p.target > 0 && <p className="mt-3 text-xs text-slate-500">{percent(p.collected, p.target)}% dari target tercapai</p>}
             {active ? (
-              <Link to={`/donasi?program=${p.slug}`} className="btn-primary mt-5 w-full py-3 text-base">Donasi untuk program ini</Link>
+              <Link to={`/donasi?program=${p.slug}`} className="btn-primary mt-5 w-full rounded-full py-3 text-base">Donasi untuk program ini</Link>
             ) : (
               <p className="mt-5 rounded-lg bg-daun-50 p-3 text-sm text-daun-700">Program ini sudah selesai. Terima kasih kepada semua donatur.</p>
             )}

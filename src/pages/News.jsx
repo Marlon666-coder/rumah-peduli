@@ -1,10 +1,9 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import PageHeader from '@/components/PageHeader'
-import Kawung from '@/components/Kawung'
+import PostCard from '@/components/PostCard'
+import Reveal from '@/components/Reveal'
 import EmptyState from '@/components/EmptyState'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { formatDate } from '@/lib/format'
-import { asset } from '@/lib/asset'
 import { POST_CATEGORIES } from '@/lib/constants'
 import { posts } from '@/data/content'
 
@@ -19,7 +18,7 @@ export default function News() {
       key={key || 'semua'}
       onClick={() => setParams(key ? { kategori: key } : {}, { replace: true })}
       aria-pressed={category === key}
-      className={`border-b-2 px-1 pb-2 text-sm font-semibold ${category === key ? 'border-kunyit-500 text-nila-900' : 'border-transparent text-slate-500 hover:text-nila-800'}`}
+      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${category === key ? 'bg-nila-900 text-white' : 'text-slate-600 ring-1 ring-nila-200 hover:text-nila-900'}`}
     >
       {label}
     </button>
@@ -28,32 +27,17 @@ export default function News() {
   return (
     <>
       <PageHeader title="Kabar & artikel">Cerita penyaluran, kegiatan anak binaan, dan tulisan dari pengurus yayasan.</PageHeader>
-      <div className="container-page py-10">
-        <div className="flex gap-6 border-b border-nila-100">
+      <div className="container-page py-12">
+        <div className="flex flex-wrap gap-2">
           {tab('', 'Semua')}
           {Object.entries(POST_CATEGORIES).map(([k, v]) => tab(k, v))}
         </div>
-        <div className="mt-8">
+        <div className="mt-10">
           {list.length === 0 ? (
             <EmptyState title="Belum ada tulisan">Kabar terbaru akan tampil di sini.</EmptyState>
           ) : (
-            <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((post) => (
-                <article key={post.slug}>
-                  <Link to={`/berita/${post.slug}`} className="group block">
-                    <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-nila-800">
-                      {post.image ? (
-                        <img src={asset(post.image)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
-                      ) : (
-                        <Kawung className="absolute inset-0 text-nila-600" size={40} />
-                      )}
-                    </div>
-                    <p className="mt-4 text-xs font-semibold text-nila-600">{POST_CATEGORIES[post.category]}, {formatDate(post.date)}</p>
-                    <h2 className="mt-1 text-lg leading-snug group-hover:text-nila-600">{post.title}</h2>
-                    {post.excerpt && <p className="mt-2 line-clamp-3 text-sm text-slate-600">{post.excerpt}</p>}
-                  </Link>
-                </article>
-              ))}
+            <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {list.map((post, i) => <Reveal key={post.slug} delay={(i % 3) * 100}><PostCard post={post} /></Reveal>)}
             </div>
           )}
         </div>

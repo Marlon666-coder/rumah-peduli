@@ -7,9 +7,13 @@
  * PENTING: angka dan cerita di bawah ini masih CONTOH. Ganti dengan data asli
  * yayasan sebelum website dibagikan ke publik.
  *
- * Foto: simpan file di folder `public/images/`, lalu tulis nama filenya,
- * misalnya  image: 'images/santunan-desember.jpg'.
- * Biarkan `null` bila belum ada foto (akan tampil motif kawung).
+ * Gambar:
+ * - `illustration`: nama ilustrasi di src/assets/illustrations/ (tanpa .svg),
+ *   misalnya 'wali-siti', 'lansia-ijah', 'alumni-rani', 'relawan-arif'.
+ * - `tone`: warna latar ilustrasi: 'kunyit', 'jambu', 'daun', 'nila', 'langit'.
+ * - `image`: foto asli. Simpan di `public/images/`, lalu tulis misalnya
+ *   image: 'images/santunan-desember.jpg'. Bila diisi, foto dipakai
+ *   menggantikan ilustrasi.
  * ==========================================================================
  */
 
@@ -19,8 +23,118 @@ export const stats = {
   distributed: 41500000, // total dana tersalurkan (Rp)
   beneficiaries: 64, // jumlah penerima manfaat aktif
   donors: 238, // jumlah donatur
+  programsDone: 12, // jumlah program yang sudah selesai disalurkan
   updatedAt: '2026-12-15', // tanggal angka terakhir diperbarui
 }
+
+// Kalimat utama di bagian paling atas beranda
+export const hero = {
+  title: 'Titip kebaikan, sampai langsung ke tangan yang membutuhkan.',
+  subtitle:
+    'Rumah Peduli menyalurkan santunan rutin, beasiswa, dan bahan pokok untuk anak yatim, keluarga dhuafa, dan lansia. Setiap rupiah dicatat dan dilaporkan setiap bulan.',
+}
+
+// Empat alasan berdonasi (beranda). `figure` adalah angka besar di kartu.
+export const pillars = [
+  {
+    figure: '100%',
+    title: 'Langsung',
+    text: 'Donasi program disalurkan utuh ke penerima. Biaya operasional dicatat terpisah di laporan.',
+    illustration: 'wali-siti',
+    tone: 'kunyit',
+  },
+  {
+    figure: '12×',
+    title: 'Terbuka',
+    text: 'Laporan pemasukan dan penyaluran diterbitkan setiap bulan, bisa dibaca siapa saja.',
+    illustration: 'pengurus-hasan',
+    tone: 'langit',
+  },
+  {
+    figure: '64',
+    title: 'Terdata',
+    text: 'Setiap penerima didampingi relawan dan dikunjungi langsung sebelum menerima santunan.',
+    illustration: 'relawan-arif',
+    tone: 'daun',
+  },
+  {
+    figure: '7 thn',
+    title: 'Berkelanjutan',
+    text: 'Kami mendampingi anak binaan sampai lulus sekolah dan mampu mandiri.',
+    illustration: 'alumni-rani',
+    tone: 'jambu',
+  },
+]
+
+// Cerita penerima manfaat. Gunakan **teks** untuk menebalkan bagian kutipan.
+// Minta izin sebelum menampilkan nama dan cerita asli.
+export const stories = [
+  {
+    name: 'Ibu Siti',
+    role: 'Wali tiga anak yatim',
+    place: 'Bekasi',
+    illustration: 'wali-siti',
+    tone: 'kunyit',
+    headline: 'Anak-anak tidak perlu berhenti sekolah.',
+    quote: 'Sejak suami meninggal, saya bingung biaya sekolah. Santunan **Rp300.000 per bulan** saya pakai untuk ongkos dan buku. **Ketiganya masih sekolah** sampai sekarang.',
+  },
+  {
+    name: 'Mbah Ijah',
+    role: 'Penerima paket sembako',
+    place: 'Bogor',
+    illustration: 'lansia-ijah',
+    tone: 'jambu',
+    headline: 'Tidak lagi menunggu belas kasihan tetangga.',
+    quote: 'Paket beras dan minyak datang **setiap awal bulan**. Relawannya juga mampir mengobrol. Saya jadi **merasa diingat**.',
+  },
+  {
+    name: 'Rani',
+    role: 'Alumni beasiswa 2019',
+    place: 'Depok',
+    illustration: 'alumni-rani',
+    tone: 'langit',
+    headline: 'Dari penerima, sekarang ikut menjadi relawan.',
+    quote: 'Beasiswa membantu saya lulus SMK. Sekarang saya bekerja dan **menyisihkan gaji tiap bulan** untuk adik-adik di rumah belajar.',
+  },
+  {
+    name: 'Pak Darto',
+    role: 'Kakek pengasuh dua cucu',
+    place: 'Tangerang',
+    illustration: 'lansia-darto',
+    tone: 'daun',
+    headline: 'Cucu saya bisa makan bergizi.',
+    quote: 'Paket gizi bulanan berisi telur, susu, dan sayur. **Berat badan cucu saya naik** setelah tiga bulan.',
+  },
+  {
+    name: 'Arif',
+    role: 'Relawan pendamping',
+    place: 'Jakarta Timur',
+    illustration: 'relawan-arif',
+    tone: 'nila',
+    headline: 'Kami datang ke rumah, bukan hanya mengirim uang.',
+    quote: 'Setiap keluarga kami kunjungi **sebulan sekali**. Kami mencatat kebutuhannya, lalu melaporkannya ke pengurus.',
+  },
+]
+
+// Pertanyaan yang sering diajukan
+export const faq = [
+  {
+    q: 'Bagaimana saya tahu donasi saya sampai?',
+    a: 'Kirim bukti transfer lewat WhatsApp, pengurus akan mencatat donasi Anda. Setiap bulan kami menerbitkan laporan pemasukan dan penyaluran di halaman Laporan Keuangan.',
+  },
+  {
+    q: 'Apakah bisa berdonasi rutin setiap bulan?',
+    a: 'Bisa. Pilih "Rutin bulanan" saat berdonasi, lalu transfer setiap bulan ke rekening yayasan. Pengurus akan mengingatkan Anda lewat WhatsApp bila Anda berkenan.',
+  },
+  {
+    q: 'Siapa saja yang menerima bantuan?',
+    a: 'Anak yatim dan dhuafa usia sekolah, wali yang mengasuh mereka, serta lansia yang hidup sendiri di sekitar sekretariat yayasan. Setiap penerima dikunjungi relawan sebelum didaftarkan.',
+  },
+  {
+    q: 'Bolehkah saya berdonasi barang?',
+    a: 'Boleh, terutama perlengkapan sekolah dan bahan pokok. Hubungi pengurus lewat WhatsApp untuk mengatur waktu pengantaran.',
+  },
+]
 
 // Rekening donasi
 export const bankAccounts = [
@@ -39,6 +153,8 @@ export const programs = [
     status: 'active',
     featured: true,
     image: null,
+    illustration: 'wali-siti',
+    tone: 'kunyit',
     summary: 'Bantuan rutin setiap bulan untuk kebutuhan sekolah dan gizi anak yatim binaan.',
     target: 60000000,
     collected: 23450000,
@@ -57,6 +173,8 @@ export const programs = [
     status: 'active',
     featured: false,
     image: null,
+    illustration: 'alumni-rani',
+    tone: 'langit',
     summary: 'Seragam, buku, dan biaya sekolah untuk anak dari keluarga prasejahtera.',
     target: 40000000,
     collected: 9800000,
@@ -75,6 +193,8 @@ export const programs = [
     status: 'active',
     featured: false,
     image: null,
+    illustration: 'lansia-ijah',
+    tone: 'jambu',
     summary: 'Paket bahan pokok bulanan untuk lansia yang hidup sendiri.',
     target: 25000000,
     collected: 17200000,
@@ -93,6 +213,8 @@ export const programs = [
     status: 'completed',
     featured: false,
     image: null,
+    illustration: 'guru-nur',
+    tone: 'daun',
     summary: 'Perbaikan atap dan lantai rumah belajar tempat anak binaan mengaji dan belajar bersama.',
     target: 15000000,
     collected: 15000000,
@@ -128,6 +250,8 @@ export const posts = [
     category: 'berita',
     date: '2026-12-10',
     image: null,
+    illustration: 'wali-siti',
+    tone: 'kunyit',
     excerpt: 'Relawan dan donatur berkumpul menyalurkan santunan serta perlengkapan sekolah semester baru.',
     body: [
       'Menjelang akhir tahun, yayasan menyalurkan santunan kepada 64 anak binaan beserta paket perlengkapan sekolah untuk semester baru.',
@@ -141,6 +265,8 @@ export const posts = [
     category: 'berita',
     date: '2026-09-05',
     image: null,
+    illustration: 'guru-nur',
+    tone: 'daun',
     excerpt: 'Atap dan lantai baru membuat anak-anak kembali nyaman belajar setiap sore.',
     body: [
       'Renovasi rumah belajar selesai tepat waktu berkat dukungan 56 donatur.',
@@ -153,6 +279,8 @@ export const posts = [
     category: 'artikel',
     date: '2026-08-20',
     image: null,
+    illustration: 'donatur-maya',
+    tone: 'jambu',
     excerpt: 'Transfer ke rekening yayasan, lalu kirim bukti transfer lewat WhatsApp.',
     body: [
       'Transfer ke salah satu rekening resmi atas nama yayasan.',
@@ -164,10 +292,12 @@ export const posts = [
 
 // Foto dokumentasi kegiatan
 export const gallery = [
-  { title: 'Santunan akhir tahun', date: '2026-12-10', image: null, caption: 'Penyaluran santunan kepada anak binaan.' },
-  { title: 'Belajar bersama', date: '2026-11-14', image: null, caption: 'Kegiatan belajar sore di rumah belajar.' },
-  { title: 'Antar sembako lansia', date: '2026-11-02', image: null, caption: 'Relawan mengantar paket sembako.' },
-  { title: 'Rumah belajar baru', date: '2026-09-05', image: null, caption: 'Rumah belajar setelah renovasi.' },
-  { title: 'Pembagian seragam', date: '2026-07-15', image: null, caption: 'Seragam baru untuk tahun ajaran baru.' },
-  { title: 'Mengaji sore', date: '2026-07-01', image: null, caption: 'Kegiatan mengaji rutin anak binaan.' },
+  { title: 'Santunan akhir tahun', date: '2026-12-10', image: null, illustration: 'full-ibu', tone: 'kunyit', caption: 'Penyaluran santunan kepada anak binaan.' },
+  { title: 'Belajar bersama', date: '2026-11-14', image: null, illustration: 'guru-nur', tone: 'langit', caption: 'Kegiatan belajar sore di rumah belajar.' },
+  { title: 'Antar sembako lansia', date: '2026-11-02', image: null, illustration: 'full-relawan', tone: 'jambu', caption: 'Relawan mengantar paket sembako.' },
+  { title: 'Kunjungan ke Mbah Ijah', date: '2026-10-21', image: null, illustration: 'full-nenek', tone: 'daun', caption: 'Relawan mengunjungi lansia penerima sembako.' },
+  { title: 'Rumah belajar baru', date: '2026-09-05', image: null, illustration: 'pengurus-hasan', tone: 'nila', caption: 'Rumah belajar setelah renovasi.' },
+  { title: 'Pembagian seragam', date: '2026-07-15', image: null, illustration: 'full-rani', tone: 'kunyit', caption: 'Seragam baru untuk tahun ajaran baru.' },
+  { title: 'Silaturahmi lansia', date: '2026-07-01', image: null, illustration: 'full-kakek', tone: 'langit', caption: 'Pertemuan bulanan bersama lansia binaan.' },
+  { title: 'Rapat relawan', date: '2026-06-20', image: null, illustration: 'relawan-arif', tone: 'jambu', caption: 'Evaluasi penyaluran bersama relawan.' },
 ]

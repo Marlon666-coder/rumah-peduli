@@ -34,13 +34,23 @@ Ada dua file yang perlu diubah:
 
 > Semua angka, rekening, dan cerita di `content.js` masih **contoh**. Ganti dengan data asli sebelum website dibagikan.
 
-### Menambah foto
+### Ilustrasi dan foto
+
+Gambar orang di website adalah ilustrasi gambar tangan di `src/assets/illustrations/`, dibuat dari [Open Peeps](https://www.openpeeps.com/) karya Pablo Stanley (lisensi CC0, bebas dipakai). Di `content.js`, setiap program, cerita, berita, dan item galeri punya:
+
+- `illustration`: nama file ilustrasi tanpa `.svg`, misalnya `'wali-siti'` atau `'full-relawan'`
+- `tone`: warna latar: `'kunyit'`, `'jambu'`, `'daun'`, `'nila'`, atau `'langit'`
+
+Untuk memakai **foto asli** (disarankan untuk galeri dan berita):
 
 1. Simpan foto di folder `public/images/`, misalnya `public/images/santunan-desember.jpg`.
-2. Di `src/data/content.js`, tulis `image: 'images/santunan-desember.jpg'` pada program, berita, atau item galeri.
-3. Bila `image: null`, website menampilkan motif kawung sebagai pengganti foto.
+2. Di `src/data/content.js`, tulis `image: 'images/santunan-desember.jpg'`. Foto otomatis menggantikan ilustrasi.
 
-Gunakan foto berukuran wajar (di bawah 500 KB) agar website cepat dibuka.
+Gunakan foto berukuran wajar (di bawah 500 KB) agar website cepat dibuka. Minta izin wali sebelum menampilkan foto anak.
+
+### Donasi
+
+Website tidak memproses pembayaran. Pengunjung memilih nominal (sekali atau rutin bulanan) dan program, lalu diarahkan ke halaman donasi yang menampilkan rekening yayasan dan tombol WhatsApp berisi pesan konfirmasi yang sudah terisi.
 
 ### Menambah dokumen laporan PDF
 
@@ -100,7 +110,7 @@ Bila nama repository bukan `rumah-peduli`, workflow otomatis menyesuaikan alamat
 
 ## Teknologi
 
-React 18, Vite 6, Tailwind CSS 3, React Router 7 (`HashRouter`), GitHub Actions, GitHub Pages.
+React 18, Vite 6, Tailwind CSS 3, React Router 7 (`HashRouter`), font Bricolage Grotesque dan Plus Jakarta Sans (disertakan lewat Fontsource, tanpa Google Fonts), GitHub Actions, GitHub Pages.
 
 ## Struktur folder
 

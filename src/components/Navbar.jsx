@@ -37,7 +37,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link to="/donasi" className="btn-primary">
+          <Link to="/donasi" className="btn-primary rounded-full px-5">
             Donasi sekarang
           </Link>
         </div>
@@ -61,7 +61,7 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-            <Link to="/donasi" className="btn-primary mt-2">
+            <Link to="/donasi" className="btn-primary mt-2 rounded-full">
               Donasi sekarang
             </Link>
           </div>
