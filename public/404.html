@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mengalihkan…</title>
+    <script>
+      // GitHub Pages menampilkan file ini untuk alamat yang tidak ada,
+      // misalnya /rumah-peduli/program (tanpa "#"). Script ini mengalihkan
+      // ke versi hash (/rumah-peduli/#/program) yang dipahami HashRouter.
+      (function () {
+        var l = window.location
+        var parts = l.pathname.split('/').filter(Boolean)
+        // Bila segmen pertama adalah rute aplikasi, website berada di root
+        // (repo USERNAME.github.io atau custom domain). Selain itu, segmen
+        // pertama adalah nama repository (contoh /rumah-peduli/).
+        var routes = ['program', 'donasi', 'konfirmasi', 'laporan', 'berita', 'galeri', 'tentang', 'admin']
+        var atRoot = parts.length === 0 || routes.indexOf(parts[0]) !== -1 || !/\.github\.io$/.test(l.hostname)
+        var base = atRoot ? '/' : '/' + parts.shift() + '/'
+        var route = parts.join('/')
+        l.replace(l.origin + base + '#/' + route + l.search)
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>

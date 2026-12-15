@@ -1,0 +1,96 @@
+name: Deploy ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Hanya satu deployment berjalan dalam satu waktu
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      VITE_MIDTRANS_ENABLED: ${{ vars.VITE_MIDTRANS_ENABLED || 'false' }}
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Periksa konfigurasi Supabase
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            # Website tetap dipublikasikan, tetapi menampilkan pesan
+            # "Database belum terhubung" sampai secrets diisi.
+            echo "::warning title=Secrets belum diisi::Website akan tampil tanpa data. Tambahkan VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di Settings > Secrets and variables > Actions, lalu jalankan ulang workflow."
+            exit 0
+          fi
+          case "$VITE_SUPABASE_URL" in
+            https://*) ;;
+            *) echo "::error title=URL tidak valid::VITE_SUPABASE_URL harus diawali https://"; exit 1 ;;
+          esac
+
+      - name: Tentukan base path dari nama repository
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          if [ -n "${{ vars.VITE_BASE_PATH }}" ]; then
+            BASE="${{ vars.VITE_BASE_PATH }}"
+          elif [[ "$REPO" == *.github.io ]]; then
+            BASE="/"
+          else
+            BASE="/$REPO/"
+          fi
+          echo "VITE_BASE_PATH=$BASE" >> "$GITHUB_ENV"
+          echo "Base path: $BASE"
+
+      - name: Install dependency
+        run: npm ci
+
+      - name: Periksa kode (lint)
+        run: npm run lint
+
+      - name: Build production
+        run: npm run build
+
+      - name: Periksa hasil build
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html tidak ditemukan"; exit 1; }
+          ls dist/assets/*.js >/dev/null 2>&1 || { echo "::error::File JavaScript hasil build tidak ditemukan"; exit 1; }
+          grep -q "$VITE_BASE_PATH" dist/index.html || { echo "::error::Base path $VITE_BASE_PATH tidak ditemukan di dist/index.html"; exit 1; }
+          echo "Build OK: $(du -sh dist | cut -f1)"
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload hasil build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publikasikan ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
