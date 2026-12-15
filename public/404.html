@@ -13,7 +13,7 @@
         // Bila segmen pertama adalah rute aplikasi, website berada di root
         // (repo USERNAME.github.io atau custom domain). Selain itu, segmen
         // pertama adalah nama repository (contoh /rumah-peduli/).
-        var routes = ['program', 'donasi', 'konfirmasi', 'laporan', 'berita', 'galeri', 'tentang', 'admin']
+        var routes = ['program', 'donasi', 'laporan', 'berita', 'galeri', 'tentang']
         var atRoot = parts.length === 0 || routes.indexOf(parts[0]) !== -1 || !/\.github\.io$/.test(l.hostname)
         var base = atRoot ? '/' : '/' + parts.shift() + '/'
         var route = parts.join('/')

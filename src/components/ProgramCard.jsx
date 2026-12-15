@@ -25,19 +25,19 @@ export default function ProgramCard({ program }) {
         {program.summary && <p className="mt-2 line-clamp-2 text-sm text-slate-600">{program.summary}</p>}
 
         <div className="mt-auto pt-5">
-          <ProgressBar collected={program.collected_amount} target={program.target_amount} tone={done ? 'daun' : 'kunyit'} />
+          <ProgressBar collected={program.collected} target={program.target} tone={done ? 'daun' : 'kunyit'} />
           <div className="mt-2.5 flex items-end justify-between gap-3 text-sm">
             <div>
-              <p className="tabular font-bold text-nila-900">{formatRupiah(program.collected_amount)}</p>
+              <p className="tabular font-bold text-nila-900">{formatRupiah(program.collected)}</p>
               <p className="text-xs text-slate-500">
-                {program.target_amount > 0
-                  ? `${percent(program.collected_amount, program.target_amount)}% dari ${formatRupiah(program.target_amount)}`
+                {program.target > 0
+                  ? `${percent(program.collected, program.target)}% dari ${formatRupiah(program.target)}`
                   : 'Tanpa batas target'}
               </p>
             </div>
             <p className="flex items-center gap-1 text-xs text-slate-500">
               <Users className="h-3.5 w-3.5" aria-hidden />
-              {formatNumber(program.donor_count)} donatur
+              {formatNumber(program.donors)} donatur
             </p>
           </div>
         </div>

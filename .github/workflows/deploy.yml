@@ -19,10 +19,6 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    env:
-      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-      VITE_MIDTRANS_ENABLED: ${{ vars.VITE_MIDTRANS_ENABLED || 'false' }}
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -30,21 +26,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-
-      - name: Periksa konfigurasi Supabase
-        run: |
-          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
-            # Website tetap dipublikasikan, tetapi menampilkan pesan
-            # "Database belum terhubung" sampai secrets diisi.
-            echo "::warning title=Secrets belum diisi::Website akan tampil tanpa data. Tambahkan VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di Settings > Secrets and variables > Actions, lalu jalankan ulang workflow."
-            exit 0
-          fi
-          case "$VITE_SUPABASE_URL" in
-            https://*) ;;
-            *) echo "::error title=URL tidak valid::VITE_SUPABASE_URL harus diawali https://"; exit 1 ;;
-          esac
 
       - name: Tentukan base path dari nama repository
         run: |

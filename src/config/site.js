@@ -7,7 +7,7 @@ export const site = {
   legalName: 'Yayasan Rumah Peduli',
   tagline: 'Rumah bagi anak yatim dan dhuafa untuk tumbuh dengan layak.',
   description:
-    'Yayasan Rumah Peduli menyalurkan santunan untuk anak yatim, keluarga dhuafa, dan lansia. Setiap donasi diverifikasi pengurus dan laporan penggunaannya terbuka untuk publik.',
+    'Yayasan Rumah Peduli menyalurkan santunan untuk anak yatim, keluarga dhuafa, dan lansia. Setiap donasi dicatat dan laporan penggunaannya terbuka untuk publik.',
 
   // GANTI dengan kontak resmi yayasan.
   contact: {

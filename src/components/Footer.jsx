@@ -28,7 +28,6 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link className="hover:text-white" to="/program">Program santunan</Link></li>
             <li><Link className="hover:text-white" to="/donasi">Berdonasi</Link></li>
-            <li><Link className="hover:text-white" to="/konfirmasi">Cek status donasi</Link></li>
             <li><Link className="hover:text-white" to="/laporan">Laporan keuangan</Link></li>
             <li><Link className="hover:text-white" to="/berita">Kabar &amp; artikel</Link></li>
           </ul>
@@ -71,7 +70,6 @@ export default function Footer() {
       <div className="relative border-t border-nila-900">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-nila-300 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.legalName}</p>
-          <Link to="/admin" className="hover:text-white">Masuk pengurus</Link>
         </div>
       </div>
     </footer>

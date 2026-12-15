@@ -1,12 +1,13 @@
 import Kawung from './Kawung'
+import { asset } from '@/lib/asset'
 import { PROGRAM_CATEGORIES } from '@/lib/constants'
 
 /** Foto sampul program; bila belum ada foto, tampilkan motif kawung. */
 export default function ProgramCover({ program, className = '' }) {
-  if (program?.cover_url) {
+  if (program?.image) {
     return (
       <img
-        src={program.cover_url}
+        src={asset(program.image)}
         alt={program.title}
         loading="lazy"
         className={`h-full w-full object-cover ${className}`}

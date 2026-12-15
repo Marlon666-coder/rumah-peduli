@@ -26,8 +26,8 @@ export default function About() {
 
           <h2 className="mt-10 text-2xl">Cara kami menjaga amanah</h2>
           <div className="mt-4 max-w-prose space-y-3 text-slate-700">
-            <p>Donasi hanya dihitung setelah pengurus mencocokkan dana yang masuk dengan mutasi rekening. Setiap pengeluaran, baik penyaluran maupun biaya operasional, dicatat dan ditampilkan di halaman laporan keuangan.</p>
-            <p>Data pribadi penerima manfaat, yang sebagian besar adalah anak-anak, hanya dapat diakses pengurus dan tidak pernah ditampilkan ke publik.</p>
+            <p>Setiap donasi yang masuk dicatat oleh pengurus. Setiap pengeluaran, baik penyaluran maupun biaya operasional, dicatat dan ditampilkan di halaman laporan keuangan.</p>
+            <p>Data pribadi penerima manfaat, yang sebagian besar adalah anak-anak, dijaga oleh pengurus dan tidak ditampilkan ke publik.</p>
           </div>
           <Link to="/laporan" className="btn-dark mt-6">Lihat laporan keuangan</Link>
         </div>

@@ -37,9 +37,6 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link to="/konfirmasi" className="btn-ghost">
-            Cek donasi
-          </Link>
           <Link to="/donasi" className="btn-primary">
             Donasi sekarang
           </Link>
@@ -64,9 +61,6 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-            <NavLink to="/konfirmasi" className={linkClass}>
-              Cek status donasi
-            </NavLink>
             <Link to="/donasi" className="btn-primary mt-2">
               Donasi sekarang
             </Link>

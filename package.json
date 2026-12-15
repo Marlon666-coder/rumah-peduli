@@ -2,7 +2,7 @@
   "name": "rumah-peduli",
   "private": true,
   "version": "1.0.0",
-  "description": "Website Yayasan Rumah Peduli: program santunan, donasi, laporan keuangan, dan dashboard admin. React + Vite + Tailwind + Supabase, di-hosting di GitHub Pages.",
+  "description": "Website profil Yayasan Rumah Peduli: program santunan, cara donasi, laporan keuangan, kabar, dan dokumentasi. React + Vite + Tailwind, di-hosting di GitHub Pages.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,11 +12,9 @@
     "check": "npm run lint && npm run build"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.4",
     "lucide-react": "^0.511.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-markdown": "^9.1.0",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
